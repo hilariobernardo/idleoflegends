@@ -1,12 +1,12 @@
-# Nexo Idle — protótipo v0.12 (código-fonte)
+# Nexo Idle — protótipo v0.12
 
-Abra `Jogar.cmd` para jogar ou importe `game/project.godot` no Godot para editar. O APK v0.11 reúne cartas com efeitos percentuais, objetivos e painel inferior e foi exportado para Android; a instalação em aparelho físico ainda não foi validada.
+Abra `Jogar.cmd` para jogar ou importe `game/project.godot` no Godot para editar. O APK v0.12 inclui mapa fixo com 30% da altura da tela, XP/IP e ouro visíveis, evolução no painel inferior e cartas com animação e níveis. A instalação em aparelho físico ainda não foi validada.
 
 No Windows, extraia a pasta completa e abra **Jogar.cmd**. O atalho procura um Godot 4.5 ou superior já instalado no PATH, na pasta do projeto ou em `.tools/godot`, prepara os recursos e inicia o jogo. Ele não baixa nem instala o Godot. Cópias preparadas pelo atalho anterior continuam sendo reutilizadas. Você também pode indicar um executável com `Jogar.cmd -GodotPath "C:\caminho\Godot.exe"`. Os logs ficam em `.tools/`, fora do Git. Veja abaixo como instalar o Godot uma única vez no Windows.
 
-[**Baixar APK v0.11 pelo GitHub**](https://github.com/hilariobernardo/idleoflegends/raw/refs/heads/work/builds/Nexo-Idle-0.11.apk)
+[**Baixar APK v0.12 pelo GitHub**](https://github.com/hilariobernardo/idleoflegends/raw/refs/heads/main/builds/Nexo-Idle-0.12.apk)
 
-O código-fonte já inclui a animação de compra e a evolução das cartas descritas abaixo. O APK v0.11 acima é anterior a essas mudanças; nenhum novo APK foi gerado nesta etapa.
+APK de depuração exportado com Godot 4.6.3, versão 0.12/código 12. Assinaturas v2/v3 e alinhamento de 16 KB verificados. A chave de depuração é nova: atualizar uma instalação antiga pode exigir desinstalá-la, removendo seus dados locais. Checksum em `builds/Nexo-Idle-0.12.apk.sha256`.
 
 ## Cartas e evolução
 
@@ -19,6 +19,8 @@ Cada carta começa no **nível 1** e cada repetida aumenta **1 nível, até o 5*
 **Evolução** reúne habilidades e estudos em dois grupos com blocos de duas colunas. O modo de teste começa com **300 IP**, mantém XP ilimitado e não salva a sessão. Consulte [as regras de níveis, sorteio e animação](docs/CARTAS-NIVEIS.md) e [os efeitos de cada carta](docs/CARTAS-v011.md).
 
 ## Alterações recentes
+
+- APK v0.12 gerado e assinado para Android 7.0+ (ARM 32/64 bits), com mapa fixo, moedas visíveis, evolução integrada e cartas com animação/níveis. Versão, assinatura e alinhamento verificados; sem teste em aparelho físico. Ferramentas e chave permanecem fora do Git.
 
 - v0.12: mapa fixo com 30% da altura, carteira e ouro visíveis e remoção da aba Evolução. Exportação configurada para 0.12; APK pendente de ambiente Android (templates, SDK e Java). O download abaixo continua sendo da v0.11.
 

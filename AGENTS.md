@@ -13,6 +13,8 @@ Navigation generation: scripts/build_navigation.py (Python, Pillow, NumPy), run 
 
 ## Histórico de alterações
 
+- Entrega v0.12: APK Android ARM 32/64 bits gerado com Godot 4.6.3, checksum SHA-256, assinatura v2/v3 e alinhamento de 16 KB verificados. Nova chave de depuração local; sem teste em aparelho físico. Download principal atualizado para builds/Nexo-Idle-0.12.apk na main.
+
 - v0.12: versão do código e preset Android atualizados; APK ainda pendente de templates Android, SDK e Java no ambiente local. Link existente permanece na v0.11.
 
 - Removida a aba Evolução; habilidades e estudos ficam permanentemente no painel inferior da partida.
