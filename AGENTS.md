@@ -13,6 +13,14 @@ Navigation generation: scripts/build_navigation.py (Python, Pillow, NumPy), run 
 
 ## Histórico de alterações
 
+- v0.12: versão do código e preset Android atualizados; APK ainda pendente de templates Android, SDK e Java no ambiente local. Link existente permanece na v0.11.
+
+- Removida a aba Evolução; habilidades e estudos ficam permanentemente no painel inferior da partida.
+
+- Mapa fixo abaixo de XP/IP, reservando 30% da altura da tela, com ouro visível e conteúdo inferior rolável; proporção quadrada preservada.
+
+- Mapa da batalha quadrado e ajustado à largura disponível; página da partida com rolagem para manter os controles acessíveis abaixo do mapa.
+
 - Inicialização: corrigido o erro de `arena.png/.ctex` em cópias sem cache `.godot`. O mapa lê o PNG original no código-fonte e usa a textura importada nas exportações. Adicionado teste de abertura/mapa/partida; atualizados testes antigos de abas, velocidade, save e selva. Dez scripts de teste aprovados com Godot 4.6.3, além da abertura de um pacote PCK; nenhum novo APK.
 - Windows/Ponytail: removido o download/instalador automático do Godot; o atalho reutiliza instalações existentes e mantém a importação dos recursos. Instalação única no Windows documentada via WinGet. Adicionada a skill Ponytail oficial ao projeto, com licença MIT; sem mudanças na lógica do jogo nem novo APK.
 - Windows: `Jogar.cmd` passou a detectar Godot no PATH ou portatil e, na ausencia, baixar Godot 4.6.3 oficial (x64/x86/ARM64) com SHA256 fixado. Prepara os recursos antes de abrir, sem administrador nem alterar PATH. Motor/logs ficam em `.tools/`, ignorado pelo Git. Nao foi executado em Windows nesta sessao Linux.

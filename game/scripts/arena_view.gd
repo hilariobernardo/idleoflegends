@@ -25,6 +25,7 @@ func _ready() -> void:
 		custom_minimum_size = Vector2(0, 354)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	resized.connect(_fit_square)
+	_fit_square()
 
 func _fit_square() -> void:
 	if fit_to_width and size.x > 0:
@@ -34,13 +35,13 @@ func _process(_delta: float) -> void:
 	queue_redraw()
 
 func _point(p: Vector2) -> Vector2:
-	var side: float = minf(size.x - 18, size.y - 12)
+	var side: float = minf(size.x, size.y)
 	return (size - Vector2.ONE * side) * 0.5 + p * side
 
 func _draw() -> void:
 	if simulation == null:
 		return
-	var side: float = minf(size.x - 18, size.y - 12)
+	var side: float = minf(size.x, size.y)
 	var bounds: Rect2 = Rect2(_point(Vector2.ZERO), Vector2.ONE * side)
 	if map_texture != null:
 		draw_texture_rect(map_texture, bounds, false)
@@ -101,7 +102,7 @@ func _box(fill: Color, border: Color, radius: int) -> StyleBoxFlat:
 
 
 func _draw_objective(key: String, objective: Dictionary) -> void:
-	var side: float = minf(size.x - 18, size.y - 12)
+	var side: float = minf(size.x, size.y)
 	var marker_scale: float = minf(1.0, side / 400.0)
 	draw_set_transform(_point(objective.position), 0.0, Vector2.ONE * marker_scale)
 	var p: Vector2 = Vector2.ZERO

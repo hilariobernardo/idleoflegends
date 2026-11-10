@@ -36,6 +36,7 @@ var event_label: Label
 var warning_label: Label
 var match_bar: ProgressBar
 var arena: Control
+var pinned_map: VBoxContainer
 var start_button: Button
 var pause_button: Button
 var speed_button: Button
@@ -114,7 +115,7 @@ func _build_ui() -> void:
 	masthead.add_child(brand)
 	brand.add_child(_label("N E X O", 30, INK))
 	brand.add_child(_label("I D L E   A R E N A", 10, MINT))
-	var badge: Label = _label("TESTE  0.11" if progress.practice_mode else "PRÉVIA  0.11", 11, MUTED)
+	var badge: Label = _label("TESTE  0.12" if progress.practice_mode else "PRÉVIA  0.12", 11, MUTED)
 	badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	masthead.add_child(badge)
 	var wallet: PanelContainer = _panel(Color("142433"))
@@ -157,7 +158,7 @@ func _build_ui() -> void:
 	var nav: HBoxContainer = HBoxContainer.new()
 	nav.add_theme_constant_override("separation", 8)
 	column.add_child(nav)
-	for title: String in ["PARTIDA", "EVOLUÇÃO", "CARTAS", "MODOS"]:
+	for title: String in ["PARTIDA", "CARTAS", "MODOS"]:
 		var button: Button = _button(title, false)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.add_theme_font_size_override("font_size", 11)
@@ -176,9 +177,14 @@ func _build_ui() -> void:
 		var page: VBoxContainer = _column(12)
 		page_column.add_child(page)
 		pages[title] = page
-	pages.PARTIDA.reparent(column)
-	pages.PARTIDA.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_build_match_page(pages.PARTIDA)
+	pinned_map = _column(4)
+	column.add_child(pinned_map)
+	column.move_child(pinned_map, wallet.get_index() + 1)
+	arena.reparent(pinned_map)
+	gold_label.reparent(pinned_map)
+	get_viewport().size_changed.connect(_resize_pinned_map)
+	_resize_pinned_map()
 	_build_skills_page(pages["EVOLUÇÃO"])
 	pages["EVOLUÇÃO"].add_child(HSeparator.new())
 	_build_training_page(pages["EVOLUÇÃO"])
@@ -195,6 +201,9 @@ func _build_ui() -> void:
 	add_child(card_reveal)
 	card_reveal.finished.connect(_finish_card_purchase)
 	_show_page("MODOS")
+
+func _resize_pinned_map() -> void:
+	arena.custom_minimum_size.y = get_viewport_rect().size.y * 0.30
 
 func _allow_scroll_gestures(node: Node) -> void:
 	# Let the enclosing ScrollContainer receive gestures started on cards and buttons.
@@ -249,8 +258,7 @@ func _build_match_page(page: VBoxContainer) -> void:
 	content.add_child(clock_label)
 	arena = Arena.new()
 	arena.fit_to_width = false
-	arena.custom_minimum_size.y = 160
-	arena.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	arena.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	arena.simulation = simulation
 	content.add_child(arena)
 	gold_label = _label("OURO  0  ×  0", 11, GOLD)
@@ -298,7 +306,7 @@ func _build_match_page(page: VBoxContainer) -> void:
 	auto_button.add_theme_color_override("font_color", MUTED)
 	auto_button.toggled.connect(_set_auto_play)
 	controls.add_child(auto_button)
-	# Match controls and map stay fixed; only the improvements below them scroll.
+	# The match page scrolls to keep controls accessible below the square map.
 	page.move_child(start_button, 1)
 	page.move_child(controls, 2)
 	skills_scroll = ScrollContainer.new()
@@ -310,7 +318,7 @@ func _build_match_page(page: VBoxContainer) -> void:
 	var improvements: VBoxContainer = _column(12)
 	improvements.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	skills_scroll.add_child(improvements)
-	# Reuse the same skill cards in the match and in the Improvements tab.
+	# Skills and studies live below the match controls.
 	status_label.reparent(improvements)
 	detail_label.reparent(improvements)
 	pages["EVOLUÇÃO"].reparent(improvements)
@@ -804,17 +812,15 @@ func _show_page(title: String) -> void:
 		title = "MODOS"
 	current_page = title
 	var showing_match: bool = title == "PARTIDA"
+	pinned_map.visible = showing_match
 	for header: Control in secondary_header:
 		header.visible = not showing_match
-	scroll.visible = not showing_match
-	var skills_parent: Node = status_label.get_parent() if showing_match else pages.CARTAS.get_parent()
-	if pages["EVOLUÇÃO"].get_parent() != skills_parent:
-		pages["EVOLUÇÃO"].reparent(skills_parent)
-		skills_parent.move_child(pages["EVOLUÇÃO"], 2 if showing_match else 0)
+	scroll.visible = true
 	if is_instance_valid(scroll):
 		scroll.set_deferred("scroll_vertical", 0)
 	for key: String in pages:
 		pages[key].visible = key == title or (key == "EVOLUÇÃO" and showing_match)
+	for key: String in nav_buttons:
 		nav_buttons[key].add_theme_color_override("font_color", MINT if key == title else MUTED)
 		nav_buttons[key].add_theme_stylebox_override("normal", _style(Color("213c40") if key == title else Color("122231"), 10))
 

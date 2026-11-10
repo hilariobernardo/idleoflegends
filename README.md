@@ -1,4 +1,4 @@
-# Nexo Idle — protótipo v0.11
+# Nexo Idle — protótipo v0.12 (código-fonte)
 
 Abra `Jogar.cmd` para jogar ou importe `game/project.godot` no Godot para editar. O APK v0.11 reúne cartas com efeitos percentuais, objetivos e painel inferior e foi exportado para Android; a instalação em aparelho físico ainda não foi validada.
 
@@ -19,6 +19,14 @@ Cada carta começa no **nível 1** e cada repetida aumenta **1 nível, até o 5*
 **Evolução** reúne habilidades e estudos em dois grupos com blocos de duas colunas. O modo de teste começa com **300 IP**, mantém XP ilimitado e não salva a sessão. Consulte [as regras de níveis, sorteio e animação](docs/CARTAS-NIVEIS.md) e [os efeitos de cada carta](docs/CARTAS-v011.md).
 
 ## Alterações recentes
+
+- v0.12: mapa fixo com 30% da altura, carteira e ouro visíveis e remoção da aba Evolução. Exportação configurada para 0.12; APK pendente de ambiente Android (templates, SDK e Java). O download abaixo continua sendo da v0.11.
+
+- Removida a aba Evolução da navegação; habilidades e estudos permanecem na parte inferior da partida.
+
+- Mapa fixo no topo da partida, abaixo da carteira de XP/IP, com 30% da altura da tela e ouro visível. Controles e melhorias continuam na área rolável; mapa preserva proporção quadrada.
+
+- Mapa da batalha quadrado, ocupando toda a largura disponível do painel e ajustando a altura à largura. A página da partida permite rolagem para acessar os controles abaixo do mapa.
 
 - Inicialização: corrigido o erro de `arena.png/.ctex` em cópias sem cache `.godot`. O mapa lê o PNG original no código-fonte e usa a textura importada nas exportações. Adicionado teste de abertura/mapa/partida; atualizados testes antigos de abas, velocidade, save e selva. Dez scripts de teste aprovados com Godot 4.6.3, além da abertura de um pacote PCK; nenhum novo APK.
 - Windows/Ponytail: removido o download/instalador automático do Godot; o atalho reutiliza instalações existentes e mantém a importação dos recursos. Instalação única no Windows documentada via WinGet. Adicionada a skill Ponytail oficial ao projeto, com licença MIT; sem mudanças na lógica do jogo nem novo APK.
